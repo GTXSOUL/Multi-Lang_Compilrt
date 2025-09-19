@@ -1,0 +1,25 @@
+language: greek
+
+grapse "I'm thinking of a number from 1 to 10. Try to guess it."
+thete secret = 7
+thete guess = 0
+thete tries = 0
+
+osou guess == 0 {
+    grapse "Your guess?"
+    thete user_input = diavaze
+    thete tries = tries + 1
+
+    ean user_input > secret {
+        grapse "Try smaller"
+    } alliws {
+        ean user_input < secret {
+            grapse "Try larger"
+        } alliws {
+            grapse "Correct!"
+            thete guess = 1
+        }
+    }
+}
+
+grapse "It took you " + tries + " tries."
